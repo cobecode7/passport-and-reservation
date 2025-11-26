@@ -1,0 +1,140 @@
+/* Custom styles for the Reservation Management System */
+
+:root {
+  --primary-color: #28a745;
+  --secondary-color: #6c757d;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --info-color: #17a2b8;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+}
+
+.navbar-brand {
+  font-weight: 600;
+}
+
+.jumbotron {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.card {
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  transition: box-shadow 0.15s ease-in-out;
+}
+
+.card:hover {
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.btn {
+  font-weight: 500;
+  padding: 0.375rem 1rem;
+  border-radius: 0.375rem;
+  transition: all 0.15s ease-in-out;
+}
+
+.btn-success {
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+}
+
+.btn-success:hover,
+.btn-success:active {
+  background-color: #218838;
+  border-color: #1e7e34;
+}
+
+.table th {
+  border-top: 0;
+  font-weight: 600;
+  color: #495057;
+}
+
+.badge {
+  font-size: 0.75em;
+}
+
+.footer {
+  margin-top: auto;
+  background-color: #e9ecef;
+}
+
+/* Custom card styling */
+.card-header {
+  background-color: #fff;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+  font-weight: 600;
+}
+
+/* Form styling */
+.form-control:focus {
+  border-color: var(--success-color);
+  box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 15px;
+  }
+  
+  .card {
+    margin-bottom: 15px;
+  }
+}
+
+/* Status badges */
+.badge.bg-success {
+  background-color: var(--success-color);
+}
+
+.badge.bg-danger {
+  background-color: var(--danger-color);
+}
+
+.badge.bg-warning {
+  background-color: var(--warning-color);
+  color: #212529;
+}
+
+.badge.bg-info {
+  background-color: var(--info-color);
+}
+
+/* File upload styling */
+.drop-area {
+  border: 2px dashed #ced4da;
+  border-radius: 0.375rem;
+  padding: 2rem;
+  text-align: center;
+  transition: border-color 0.15s ease-in-out;
+}
+
+.drop-area:hover,
+.drop-area.dragover {
+  border-color: var(--success-color);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

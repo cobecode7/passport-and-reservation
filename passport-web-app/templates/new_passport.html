@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Passport - {{.AppName}}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-passport me-2"></i>{{.AppName}}
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/passports"><i class="fas fa-list me-1"></i> Passport List</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/passports/new"><i class="fas fa-plus me-1"></i> New Passport</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login"><i class="fas fa-sign-in-alt me-1"></i> Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h2>Add New Passport Application</h2>
+        
+        <form id="passportForm" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-user me-2"></i>Personal Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="fullName" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="fullName" name="fullName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="dateOfBirth" class="form-label">Date of Birth *</label>
+                                <input type="date" class="form-control" id="dateOfBirth" name="dateOfBirth" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="gender" class="form-label">Gender</label>
+                                <select class="form-select" id="gender" name="gender">
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="placeOfBirth" class="form-label">Place of Birth</label>
+                                <input type="text" class="form-control" id="placeOfBirth" name="placeOfBirth">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-passport me-2"></i>Passport Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="passportNumber" class="form-label">Passport Number *</label>
+                                <input type="text" class="form-control" id="passportNumber" name="passportNumber" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="nationality" class="form-label">Nationality *</label>
+                                <input type="text" class="form-control" id="nationality" name="nationality" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="issuingCountry" class="form-label">Issuing Country</label>
+                                <input type="text" class="form-control" id="issuingCountry" name="issuingCountry">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="issueDate" class="form-label">Issue Date *</label>
+                                        <input type="date" class="form-control" id="issueDate" name="issueDate" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="expiryDate" class="form-label">Expiry Date *</label>
+                                        <input type="date" class="form-control" id="expiryDate" name="expiryDate" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-file-upload me-2"></i>Documents</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="photo" class="form-label">Passport Photo</label>
+                        <input type="file" class="form-control" id="photo" name="photo" accept="image/*">
+                    </div>
+                    <div class="mb-3">
+                        <label for="document" class="form-label">Passport Document</label>
+                        <input type="file" class="form-control" id="document" name="document" accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Status Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="status" class="form-label">Status</label>
+                        <select class="form-select" id="status" name="status">
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="/passports" class="btn btn-secondary me-md-2">
+                    <i class="fas fa-arrow-left me-1"></i> Cancel
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-1"></i> Save Passport
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <footer class="footer mt-5 py-4 bg-light">
+        <div class="container text-center">
+            <span class="text-muted">© 2025 {{.AppName}}. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('passportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            formData.append('fullName', document.getElementById('fullName').value);
+            formData.append('dateOfBirth', document.getElementById('dateOfBirth').value);
+            formData.append('gender', document.getElementById('gender').value);
+            formData.append('placeOfBirth', document.getElementById('placeOfBirth').value);
+            formData.append('passportNumber', document.getElementById('passportNumber').value);
+            formData.append('nationality', document.getElementById('nationality').value);
+            formData.append('issuingCountry', document.getElementById('issuingCountry').value);
+            formData.append('issueDate', document.getElementById('issueDate').value);
+            formData.append('expiryDate', document.getElementById('expiryDate').value);
+            formData.append('status', document.getElementById('status').value);
+            
+            const photo = document.getElementById('photo').files[0];
+            if (photo) {
+                formData.append('photo', photo);
+            }
+            
+            const documentFile = document.getElementById('document').files[0];
+            if (documentFile) {
+                formData.append('document', documentFile);
+            }
+            
+            fetch('/api/passports', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.id) {
+                    alert('Passport created successfully!');
+                    window.location.href = '/passports';
+                } else {
+                    alert('Error creating passport: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while creating the passport');
+            });
+        });
+    </script>
+</body>
+</html>

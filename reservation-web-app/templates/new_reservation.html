@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Reservation - {{.AppName}}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-calendar-check me-2"></i>{{.AppName}}
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reservations"><i class="fas fa-list me-1"></i> Reservations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/reservations/new"><i class="fas fa-plus me-1"></i> New Reservation</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login"><i class="fas fa-sign-in-alt me-1"></i> Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h2>Add New Reservation</h2>
+        
+        <form id="reservationForm" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-user me-2"></i>Customer Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="customerName" class="form-label">Customer Name *</label>
+                                <input type="text" class="form-control" id="customerName" name="customerName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="customerEmail" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="customerEmail" name="customerEmail">
+                            </div>
+                            <div class="mb-3">
+                                <label for="customerPhone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="customerPhone" name="customerPhone">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Reservation Details</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="serviceType" class="form-label">Service Type *</label>
+                                <select class="form-select" id="serviceType" name="serviceType" required>
+                                    <option value="">Select Service Type</option>
+                                    <option value="hotel">Hotel Booking</option>
+                                    <option value="restaurant">Restaurant</option>
+                                    <option value="appointment">Appointment</option>
+                                    <option value="event">Event</option>
+                                    <option value="transport">Transport</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="serviceName" class="form-label">Service Name *</label>
+                                <input type="text" class="form-control" id="serviceName" name="serviceName" placeholder="e.g., Room #101, Table A, Doctor Smith" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="reservationDate" class="form-label">Reservation Date *</label>
+                                        <input type="date" class="form-control" id="reservationDate" name="reservationDate" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="reservationTime" class="form-label">Reservation Time *</label>
+                                        <input type="time" class="form-control" id="reservationTime" name="reservationTime" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="numberOfGuests" class="form-label">Number of Guests</label>
+                                <input type="number" class="form-control" id="numberOfGuests" name="numberOfGuests" min="1" value="1">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-credit-card me-2"></i>Payment Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="totalAmount" class="form-label">Total Amount ($)</label>
+                                <input type="number" step="0.01" class="form-control" id="totalAmount" name="totalAmount" min="0">
+                            </div>
+                            <div class="mb-3">
+                                <label for="paymentStatus" class="form-label">Payment Status</label>
+                                <select class="form-select" id="paymentStatus" name="paymentStatus">
+                                    <option value="pending">Pending</option>
+                                    <option value="paid">Paid</option>
+                                    <option value="refunded">Refunded</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-file-alt me-2"></i>Special Requests</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="specialRequests" class="form-label">Special Requests</label>
+                                <textarea class="form-control" id="specialRequests" name="specialRequests" rows="3" placeholder="Any special requests or requirements..."></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="status" class="form-label">Reservation Status</label>
+                                <select class="form-select" id="status" name="status">
+                                    <option value="pending">Pending</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="/reservations" class="btn btn-secondary me-md-2">
+                    <i class="fas fa-arrow-left me-1"></i> Cancel
+                </a>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save me-1"></i> Save Reservation
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <footer class="footer mt-5 py-4 bg-light">
+        <div class="container text-center">
+            <span class="text-muted">© 2025 {{.AppName}}. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            formData.append('customerName', document.getElementById('customerName').value);
+            formData.append('customerEmail', document.getElementById('customerEmail').value);
+            formData.append('customerPhone', document.getElementById('customerPhone').value);
+            formData.append('serviceType', document.getElementById('serviceType').value);
+            formData.append('serviceName', document.getElementById('serviceName').value);
+            formData.append('reservationDate', document.getElementById('reservationDate').value);
+            formData.append('startTime', document.getElementById('reservationTime').value + ':00');  // Add seconds
+            formData.append('numberOfGuests', document.getElementById('numberOfGuests').value);
+            formData.append('totalAmount', document.getElementById('totalAmount').value);
+            formData.append('paymentStatus', document.getElementById('paymentStatus').value);
+            formData.append('specialRequests', document.getElementById('specialRequests').value);
+            formData.append('status', document.getElementById('status').value);
+            
+            // Create a new reservation object
+            const reservation = {
+                customerName: document.getElementById('customerName').value,
+                customerEmail: document.getElementById('customerEmail').value,
+                customerPhone: document.getElementById('customerPhone').value,
+                serviceType: document.getElementById('serviceType').value,
+                serviceName: document.getElementById('serviceName').value,
+                reservationDate: new Date(document.getElementById('reservationDate').value),
+                startTime: new Date(`1970-01-01T${document.getElementById('reservationTime').value}:00`),
+                numberOfGuests: parseInt(document.getElementById('numberOfGuests').value),
+                totalAmount: parseFloat(document.getElementById('totalAmount').value) || 0,
+                paymentStatus: document.getElementById('paymentStatus').value,
+                specialRequests: document.getElementById('specialRequests').value,
+                status: document.getElementById('status').value
+            };
+            
+            fetch('/api/reservations', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(reservation)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.id) {
+                    alert('Reservation created successfully!');
+                    window.location.href = '/reservations';
+                } else {
+                    alert('Error creating reservation: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while creating the reservation');
+            });
+        });
+    </script>
+</body>
+</html>

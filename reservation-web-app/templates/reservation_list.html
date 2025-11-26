@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation List - {{.AppName}}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-calendar-check me-2"></i>{{.AppName}}
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home me-1"></i> {{.T "Home"}}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/reservations"><i class="fas fa-list me-1"></i> {{.T "Reservations"}}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reservations/new"><i class="fas fa-plus me-1"></i> {{.T "NewReservation"}}</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-globe me-1"></i>{{if eq .Lang "ar"}}العربية{{else if eq .Lang "fr"}}Français{{else}}EN{{end}}
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="languageDropdown">
+                            <li><a class="dropdown-item" href="#" onclick="setLanguage('en')">{{.T "English"}} (EN)</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="setLanguage('ar')">{{.T "Arabic"}} ({{.T "Arabic"}})</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="setLanguage('fr')">{{.T "French"}} (FR)</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login"><i class="fas fa-sign-in-alt me-1"></i> {{.T "Login"}}</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>{{.T "ReservationList"}}</h2>
+            <a href="/reservations/new" class="btn btn-success">
+                <i class="fas fa-plus me-1"></i> {{.T "AddNewReservation"}}
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <input type="text" id="searchInput" class="form-control" placeholder="{{.T "SearchReservations"}}" value="{{.Query}}">
+                    </div>
+                    <div class="col-md-2">
+                        <select id="statusFilter" class="form-select">
+                            <option value="" {{if eq .Status ""}}selected{{end}}>{{.T "AllStatuses"}}</option>
+                            <option value="pending" {{if eq .Status "pending"}}selected{{end}}>{{.T "Pending"}}</option>
+                            <option value="confirmed" {{if eq .Status "confirmed"}}selected{{end}}>{{.T "Confirmed"}}</option>
+                            <option value="cancelled" {{if eq .Status "cancelled"}}selected{{end}}>{{.T "Cancelled"}}</option>
+                            <option value="completed" {{if eq .Status "completed"}}selected{{end}}>{{.T "Completed"}}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="serviceTypeFilter" class="form-select">
+                            <option value="" {{if eq .ServiceType ""}}selected{{end}}>{{.T "AllTypes"}}</option>
+                            <option value="hotel" {{if eq .ServiceType "hotel"}}selected{{end}}>{{.T "HotelBooking"}}</option>
+                            <option value="restaurant" {{if eq .ServiceType "restaurant"}}selected{{end}}>{{.T "Restaurant"}}</option>
+                            <option value="appointment" {{if eq .ServiceType "appointment"}}selected{{end}}>{{.T "Appointment"}}</option>
+                            <option value="event" {{if eq .ServiceType "event"}}selected{{end}}>{{.T "Event"}}</option>
+                            <option value="transport" {{if eq .ServiceType "transport"}}selected{{end}}>{{.T "Transport"}}</option>
+                            <option value="other" {{if eq .ServiceType "other"}}selected{{end}}>{{.T "Other"}}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="date" id="fromDateFilter" class="form-control" value="{{.FromDate}}" placeholder="{{.T "From"}} {{.T "Date"}}">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="date" id="toDateFilter" class="form-control" value="{{.ToDate}}" placeholder="{{.T "To"}} {{.T "Date"}}">
+                    </div>
+                    <div class="col-md-1">
+                        <button id="searchButton" class="btn btn-outline-success w-100">
+                            <i class="fas fa-search me-1"></i> {{.T "Search"}}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>{{.T "Service"}}</th>
+                                <th>{{.T "Customer"}}</th>
+                                <th>{{.T "Date"}}</th>
+                                <th>{{.T "Time"}}</th>
+                                <th>{{.T "Guests"}}</th>
+                                <th>{{.T "Status"}}</th>
+                                <th>{{.T "Amount"}}</th>
+                                <th>{{.T "Actions"}}</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservationTableBody">
+                            {{range .Reservations}}
+                            <tr>
+                                <td>{{.ServiceName}}</td>
+                                <td>{{.CustomerName}}</td>
+                                <td>{{.ReservationDate.Format "2006-01-02"}}</td>
+                                <td>{{.StartTime.Format "15:04"}}</td>
+                                <td>{{.NumberOfGuests}}</td>
+                                <td>
+                                    <span class="badge
+                                        {{if eq .Status "confirmed"}}bg-success
+                                        {{else if eq .Status "pending"}}bg-warning
+                                        {{else if eq .Status "cancelled"}}bg-danger
+                                        {{else}}bg-info{{end}}">
+                                        {{.Status}}
+                                    </span>
+                                </td>
+                                <td>${{.TotalAmount}}</td>
+                                <td>
+                                    <a href="/reservations/{{.ID}}" class="btn btn-sm btn-outline-success">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {{end}}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination Controls -->
+                {{if gt .TotalPages 1}}
+                <nav aria-label="Reservation pagination">
+                    <ul class="pagination justify-content-center">
+                        <!-- Previous Button -->
+                        {{if gt .Page 1}}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{sub .Page 1}}&limit={{.Limit}}" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                        {{else}}
+                        <li class="page-item disabled">
+                            <span class="page-link">&laquo;</span>
+                        </li>
+                        {{end}}
+
+                        <!-- Page Numbers -->
+                        {{range $i := loop .TotalPages}}
+                            {{$pageNum := add $i 1}}
+                            <li class="page-item {{if eq $pageNum $.Page}}active{{end}}">
+                                <a class="page-link" href="?page={{$pageNum}}&limit={{$.Limit}}">{{$pageNum}}</a>
+                            </li>
+                        {{end}}
+
+                        <!-- Next Button -->
+                        {{if lt .Page .TotalPages}}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{add .Page 1}}&limit={{.Limit}}" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                        {{else}}
+                        <li class="page-item disabled">
+                            <span class="page-link">&raquo;</span>
+                        </li>
+                        {{end}}
+                    </ul>
+                </nav>
+                {{end}}
+
+                <!-- Results Info -->
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <div>
+                        {{.T "Showing"}} {{add (mul (sub .Page 1) .Limit) 1}} {{.T "To"}}
+                        {{if eq .Page .TotalPages}}
+                            {{.Total}}
+                        {{else}}
+                            {{mul .Page .Limit}}
+                        {{end}}
+                        {{.T "Of"}} {{.Total}} {{.T "ResultsInfo"}}
+                    </div>
+                    <div>
+                        <div class="btn-group">
+                            <select id="limitSelect" class="form-select form-select-sm" onchange="changeLimit(this.value)">
+                                <option value="10" {{if eq .Limit 10}}selected{{end}}>10 {{.T "PerPage"}}</option>
+                                <option value="25" {{if eq .Limit 25}}selected{{end}}>25 {{.T "PerPage"}}</option>
+                                <option value="50" {{if eq .Limit 50}}selected{{end}}>50 {{.T "PerPage"}}</option>
+                                <option value="100" {{if eq .Limit 100}}selected{{end}}>100 {{.T "PerPage"}}</option>
+                            </select>
+                            <div class="dropdown">
+                                <button class="btn btn-outline-success dropdown-toggle" type="button" id="exportDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-file-export me-1"></i>{{.T "Export"}}
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="exportDropdown">
+                                    <li><a class="dropdown-item" href="/api/reservations/export?format=csv"><i class="fas fa-file-csv me-2"></i>{{.T "ExportAsCSV"}}</a></li>
+                                    <li><a class="dropdown-item" href="/api/reservations/export?format=json"><i class="fas fa-file-code me-2"></i>{{.T "ExportAsJSON"}}</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer mt-5 py-4 bg-light">
+        <div class="container text-center">
+            <span class="text-muted">© 2025 {{.AppName}}. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('searchButton').addEventListener('click', function() {
+            const query = document.getElementById('searchInput').value;
+            const status = document.getElementById('statusFilter').value;
+            const serviceType = document.getElementById('serviceTypeFilter').value;
+            const fromDate = document.getElementById('fromDateFilter').value;
+            const toDate = document.getElementById('toDateFilter').value;
+
+            // Build the search parameters
+            let params = new URLSearchParams();
+            params.append('q', query);
+            params.append('advanced', 'true');
+
+            if (status) params.append('status', status);
+            if (serviceType) params.append('service_type', serviceType);
+            if (fromDate) params.append('from_date', fromDate);
+            if (toDate) params.append('to_date', toDate);
+
+            // Preserve pagination parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('page')) params.append('page', urlParams.get('page'));
+            if (urlParams.get('limit')) params.append('limit', urlParams.get('limit'));
+
+            window.location.href = '/reservations?' + params.toString();
+        });
+
+        // Function to change the page limit
+        function changeLimit(limit) {
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = document.getElementById('searchInput').value;
+            const status = document.getElementById('statusFilter').value;
+            const serviceType = document.getElementById('serviceTypeFilter').value;
+            const fromDate = document.getElementById('fromDateFilter').value;
+            const toDate = document.getElementById('toDateFilter').value;
+
+            // Build new params preserving filters
+            let newParams = new URLSearchParams();
+            if (query) newParams.append('q', query);
+            if (status) newParams.append('status', status);
+            if (serviceType) newParams.append('service_type', serviceType);
+            if (fromDate) newParams.append('from_date', fromDate);
+            if (toDate) newParams.append('to_date', toDate);
+
+            newParams.append('limit', limit);
+            newParams.append('page', 1); // Reset to first page
+            window.location.search = newParams.toString();
+        }
+
+        // Function to set language
+        function setLanguage(lang) {
+            // Create a form to submit the language preference
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/lang?lang=' + lang;
+
+            document.body.appendChild(form);
+            form.submit();
+        }
+    </script>
+</body>
+</html>
